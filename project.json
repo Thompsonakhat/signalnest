@@ -2,114 +2,52 @@
   "projectId": "539331a9-b91b-47b3-a54a-d31b368ab2c0",
   "commands": [
     {
-      "command": "/balance",
-      "description": "Shows the active wallet cash balance and compact holdings summary.",
-      "usage": "/balance",
-      "examples": [
-        "User: /balance → Bot: wallet address, cash balance, and holdings summary"
-      ],
-      "example": "User: /balance → Bot: wallet address, cash balance, and holdings summary",
-      "notes": "Portfolio view stays concise."
+      "name": "balance",
+      "file": "src/commands/balance.js"
     },
     {
-      "command": "/buy",
-      "description": "Builds a buy preview with quote, warnings, and confirmation buttons.",
-      "usage": "/buy <token> [amount]",
-      "examples": [
-        "User: /buy SOL 50 → Bot: buy preview with estimated output and safety warnings"
-      ],
-      "example": "User: /buy SOL 50 → Bot: buy preview with estimated output and safety warnings",
-      "notes": "Requires an active wallet."
+      "name": "buy",
+      "file": "src/commands/buy.js"
     },
     {
-      "command": "/help",
-      "description": "Shows concise usage help for all public commands.",
-      "usage": "/help",
-      "examples": [
-        "User: /help → Bot: list of trading, wallet, portfolio, and settings commands"
-      ],
-      "example": "User: /help → Bot: list of trading, wallet, portfolio, and settings commands",
-      "notes": "Short and human-readable."
+      "name": "developer",
+      "file": "src/commands/developer.js"
     },
     {
-      "command": "/positions",
-      "description": "Lists open positions with size, average entry, value, and unrealized PnL.",
-      "usage": "/positions",
-      "examples": [
-        "User: /positions → Bot: list of current open positions"
-      ],
-      "example": "User: /positions → Bot: list of current open positions",
-      "notes": "Useful after trades or sniper fills."
+      "name": "help",
+      "file": "src/commands/help.js"
     },
     {
-      "command": "/reset",
-      "description": "Clears stored long-term chat memory for the current user.",
-      "usage": "/reset",
-      "examples": [
-        "User: /reset → Bot: confirms memory was cleared"
-      ],
-      "example": "User: /reset → Bot: confirms memory was cleared",
-      "notes": "Does not remove trading state like wallets or positions."
+      "name": "positions",
+      "file": "src/commands/positions.js"
     },
     {
-      "command": "/sell",
-      "description": "Builds a sell preview from an open position using amount or percent.",
-      "usage": "/sell <token> <amount|percent>",
-      "examples": [
-        "User: /sell SOL 25% → Bot: sell preview with estimated proceeds"
-      ],
-      "example": "User: /sell SOL 25% → Bot: sell preview with estimated proceeds",
-      "notes": "Requires an open position."
+      "name": "reset",
+      "file": "src/commands/reset.js"
     },
     {
-      "command": "/settings",
-      "description": "Shows trading defaults and provides quick adjustment buttons.",
-      "usage": "/settings",
-      "examples": [
-        "User: /settings → Bot: current buy amount, slippage, max buy, fee, and TP/SL settings"
-      ],
-      "example": "User: /settings → Bot: current buy amount, slippage, max buy, fee, and TP/SL settings",
-      "notes": "Inline buttons update defaults quickly."
+      "name": "sell",
+      "file": "src/commands/sell.js"
     },
     {
-      "command": "/snipe",
-      "description": "Creates a sniper job preview using the current user defaults.",
-      "usage": "/snipe <token>",
-      "examples": [
-        "User: /snipe SOL → Bot: snipe settings preview with arm button"
-      ],
-      "example": "User: /snipe SOL → Bot: snipe settings preview with arm button",
-      "notes": "Uses buy amount, slippage, max buy, fee, and TP/SL defaults."
+      "name": "settings",
+      "file": "src/commands/settings.js"
     },
     {
-      "command": "/snipes",
-      "description": "Lists active and paused sniper jobs.",
-      "usage": "/snipes",
-      "examples": [
-        "User: /snipes → Bot: list of current sniper jobs"
-      ],
-      "example": "User: /snipes → Bot: list of current sniper jobs",
-      "notes": "Pairs well with the background sniper loop."
+      "name": "snipe",
+      "file": "src/commands/snipe.js"
     },
     {
-      "command": "/start",
-      "description": "Shows the welcome message, active wallet status, and main action buttons.",
-      "usage": "/start",
-      "examples": [
-        "User: /start → Bot: welcome message with wallet, buy, sell, snipe, balance, positions, settings, and snipes buttons"
-      ],
-      "example": "User: /start → Bot: welcome message with wallet, buy, sell, snipe, balance, positions, settings, and snipes buttons",
-      "notes": "Best first command for new users."
+      "name": "snipes",
+      "file": "src/commands/snipes.js"
     },
     {
-      "command": "/wallet",
-      "description": "Opens the wallet menu to create, import, connect, or switch wallets.",
-      "usage": "/wallet",
-      "examples": [
-        "User: /wallet → Bot: wallet status and action buttons"
-      ],
-      "example": "User: /wallet → Bot: wallet status and action buttons",
-      "notes": "Wallet flows are intentionally simplified for first version."
+      "name": "start",
+      "file": "src/commands/start.js"
+    },
+    {
+      "name": "wallet",
+      "file": "src/commands/wallet.js"
     }
   ],
   "aiMessages": [

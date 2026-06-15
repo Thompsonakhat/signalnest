@@ -56,6 +56,7 @@ async function boot() {
       await bot.api.setMyCommands([
         { command: "start", description: "Welcome and quick actions" },
         { command: "help", description: "Show usage help" },
+        { command: "developer", description: "Show developer info" },
         { command: "wallet", description: "Wallet menu" },
         { command: "buy", description: "Buy a token" },
         { command: "sell", description: "Sell a token" },
