@@ -8,7 +8,6 @@
       "examples": [
         "User: /balance → Bot: wallet address, cash balance, and holdings summary"
       ],
-      "example": "User: /balance → Bot: wallet address, cash balance, and holdings summary",
       "notes": "Portfolio view stays concise."
     },
     {
@@ -18,8 +17,16 @@
       "examples": [
         "User: /buy SOL 50 → Bot: buy preview with estimated output and safety warnings"
       ],
-      "example": "User: /buy SOL 50 → Bot: buy preview with estimated output and safety warnings",
       "notes": "Requires an active wallet."
+    },
+    {
+      "command": "/developer",
+      "description": "Shows the developer's name and title.",
+      "usage": "/developer",
+      "examples": [
+        "User: /developer → Bot: Developer: Thompson Akhat, Title: Bot Developer"
+      ],
+      "notes": "Simple identity command for the bot creator."
     },
     {
       "command": "/help",
@@ -28,7 +35,6 @@
       "examples": [
         "User: /help → Bot: list of trading, wallet, portfolio, and settings commands"
       ],
-      "example": "User: /help → Bot: list of trading, wallet, portfolio, and settings commands",
       "notes": "Short and human-readable."
     },
     {
@@ -38,7 +44,6 @@
       "examples": [
         "User: /positions → Bot: list of current open positions"
       ],
-      "example": "User: /positions → Bot: list of current open positions",
       "notes": "Useful after trades or sniper fills."
     },
     {
@@ -48,7 +53,6 @@
       "examples": [
         "User: /reset → Bot: confirms memory was cleared"
       ],
-      "example": "User: /reset → Bot: confirms memory was cleared",
       "notes": "Does not remove trading state like wallets or positions."
     },
     {
@@ -58,7 +62,6 @@
       "examples": [
         "User: /sell SOL 25% → Bot: sell preview with estimated proceeds"
       ],
-      "example": "User: /sell SOL 25% → Bot: sell preview with estimated proceeds",
       "notes": "Requires an open position."
     },
     {
@@ -68,7 +71,6 @@
       "examples": [
         "User: /settings → Bot: current buy amount, slippage, max buy, fee, and TP/SL settings"
       ],
-      "example": "User: /settings → Bot: current buy amount, slippage, max buy, fee, and TP/SL settings",
       "notes": "Inline buttons update defaults quickly."
     },
     {
@@ -78,7 +80,6 @@
       "examples": [
         "User: /snipe SOL → Bot: snipe settings preview with arm button"
       ],
-      "example": "User: /snipe SOL → Bot: snipe settings preview with arm button",
       "notes": "Uses buy amount, slippage, max buy, fee, and TP/SL defaults."
     },
     {
@@ -88,7 +89,6 @@
       "examples": [
         "User: /snipes → Bot: list of current sniper jobs"
       ],
-      "example": "User: /snipes → Bot: list of current sniper jobs",
       "notes": "Pairs well with the background sniper loop."
     },
     {
@@ -98,7 +98,6 @@
       "examples": [
         "User: /start → Bot: welcome message with wallet, buy, sell, snipe, balance, positions, settings, and snipes buttons"
       ],
-      "example": "User: /start → Bot: welcome message with wallet, buy, sell, snipe, balance, positions, settings, and snipes buttons",
       "notes": "Best first command for new users."
     },
     {
@@ -108,7 +107,6 @@
       "examples": [
         "User: /wallet → Bot: wallet status and action buttons"
       ],
-      "example": "User: /wallet → Bot: wallet status and action buttons",
       "notes": "Wallet flows are intentionally simplified for first version."
     }
   ],
@@ -143,6 +141,14 @@
       "id": "msg_mqf9lns9_5sszl8",
       "createdAt": "2026-06-15T13:44:29.817Z",
       "kind": "agent_request",
+      "source": "generatedbot"
+    },
+    {
+      "role": "assistant",
+      "content": "Update complete. I applied the requested changes safely.\n\nReview the project files and test the changed behavior.\n\nFiles changed:\n- .env.sample\n- package.json\n- src/commands/developer.js\n- src/lib/botProfile.js\n- src/commands/help.js\n- src/index.js\n\nCost summary:\n- Charged: $0.53\n- Balance: $10137.44",
+      "id": "local_mqf9m3nx_s6kxhm",
+      "createdAt": "2026-06-15T13:44:51.213Z",
+      "kind": "agent_result",
       "source": "generatedbot"
     }
   ],
@@ -434,6 +440,15 @@
         "User: /reset → Bot: confirms memory was cleared"
       ],
       "notes": "Does not remove trading state like wallets or positions."
+    },
+    {
+      "command": "/developer",
+      "description": "Shows the developer's name and title.",
+      "usage": "/developer",
+      "examples": [
+        "User: /developer → Bot: Developer: Thompson Akhat, Title: Bot Developer"
+      ],
+      "notes": "Simple identity command for the bot creator."
     }
   ],
   "runStatuses": {
