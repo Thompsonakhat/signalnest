@@ -1,0 +1,405 @@
+{
+  "projectId": "539331a9-b91b-47b3-a54a-d31b368ab2c0",
+  "commands": [
+    {
+      "command": "/balance",
+      "description": "Shows the active wallet cash balance and compact holdings summary.",
+      "usage": "/balance",
+      "examples": [
+        "User: /balance → Bot: wallet address, cash balance, and holdings summary"
+      ],
+      "notes": "Portfolio view stays concise."
+    },
+    {
+      "command": "/buy",
+      "description": "Builds a buy preview with quote, warnings, and confirmation buttons.",
+      "usage": "/buy <token> [amount]",
+      "examples": [
+        "User: /buy SOL 50 → Bot: buy preview with estimated output and safety warnings"
+      ],
+      "notes": "Requires an active wallet."
+    },
+    {
+      "command": "/help",
+      "description": "Shows concise usage help for all public commands.",
+      "usage": "/help",
+      "examples": [
+        "User: /help → Bot: list of trading, wallet, portfolio, and settings commands"
+      ],
+      "notes": "Short and human-readable."
+    },
+    {
+      "command": "/positions",
+      "description": "Lists open positions with size, average entry, value, and unrealized PnL.",
+      "usage": "/positions",
+      "examples": [
+        "User: /positions → Bot: list of current open positions"
+      ],
+      "notes": "Useful after trades or sniper fills."
+    },
+    {
+      "command": "/reset",
+      "description": "Clears stored long-term chat memory for the current user.",
+      "usage": "/reset",
+      "examples": [
+        "User: /reset → Bot: confirms memory was cleared"
+      ],
+      "notes": "Does not remove trading state like wallets or positions."
+    },
+    {
+      "command": "/sell",
+      "description": "Builds a sell preview from an open position using amount or percent.",
+      "usage": "/sell <token> <amount|percent>",
+      "examples": [
+        "User: /sell SOL 25% → Bot: sell preview with estimated proceeds"
+      ],
+      "notes": "Requires an open position."
+    },
+    {
+      "command": "/settings",
+      "description": "Shows trading defaults and provides quick adjustment buttons.",
+      "usage": "/settings",
+      "examples": [
+        "User: /settings → Bot: current buy amount, slippage, max buy, fee, and TP/SL settings"
+      ],
+      "notes": "Inline buttons update defaults quickly."
+    },
+    {
+      "command": "/snipe",
+      "description": "Creates a sniper job preview using the current user defaults.",
+      "usage": "/snipe <token>",
+      "examples": [
+        "User: /snipe SOL → Bot: snipe settings preview with arm button"
+      ],
+      "notes": "Uses buy amount, slippage, max buy, fee, and TP/SL defaults."
+    },
+    {
+      "command": "/snipes",
+      "description": "Lists active and paused sniper jobs.",
+      "usage": "/snipes",
+      "examples": [
+        "User: /snipes → Bot: list of current sniper jobs"
+      ],
+      "notes": "Pairs well with the background sniper loop."
+    },
+    {
+      "command": "/start",
+      "description": "Shows the welcome message, active wallet status, and main action buttons.",
+      "usage": "/start",
+      "examples": [
+        "User: /start → Bot: welcome message with wallet, buy, sell, snipe, balance, positions, settings, and snipes buttons"
+      ],
+      "notes": "Best first command for new users."
+    },
+    {
+      "command": "/wallet",
+      "description": "Opens the wallet menu to create, import, connect, or switch wallets.",
+      "usage": "/wallet",
+      "examples": [
+        "User: /wallet → Bot: wallet status and action buttons"
+      ],
+      "notes": "Wallet flows are intentionally simplified for first version."
+    }
+  ],
+  "aiMessages": [
+    {
+      "role": "user",
+      "content": "Build a Telegram trading/sniper bot with these features:\n\n- Wallet: let users create/import/connect a wallet (simple flow).\n- Trading: /buy, /sell, /snipe, /balance, /positions.\n- Snipe settings: amount, slippage, max buy, gas/priority fee (if applicable), optional auto-sell (TP/SL).\n- Positions: track each token position and show basic PnL + entry/avg price + size.\n- Safety: max % per trade, low-liquidity warning, “risky token” warning, confirm before big buys.\n- UX: clear menus/buttons + short, human replies. Keep actions fast and avoid unnecessary extra steps."
+    },
+    {
+      "role": "assistant",
+      "content": "Built the first complete SignalNest version as a real Telegram bot project with grammY, Mongo-backed state, wallet and trading flows, sniper jobs, safety checks, background loops, docs, and deploy-safe startup behavior.\n\nFiles touched (44): .env.sample, DOCS.md, README.md, package.json, project.json, src/bot.js…\nValidation: ✅ project passes syntax/basic checks after this edit."
+    }
+  ],
+  "createdBy": "695397c85603fcac4c8ea626",
+  "source": "ai-cold-start",
+  "description": "",
+  "platform": "telegram",
+  "usesWebApp": false,
+  "telegramKind": "bot",
+  "planMarkdown": "Bot: SignalNest\n\nSummary:\nA single-process Telegram trading and sniper bot built with grammY and Node.js ESM, focused on fast wallet actions, simple trade execution, configurable sniping, and concise UX. The system uses MongoDB for user state, wallets metadata, settings, positions, and audit trails, while blockchain interaction is encapsulated behind provider/adaptor services. The design prioritizes quick button-driven flows, safety checks before execution, and lightweight position/PnL tracking without introducing extra infrastructure.\n\nProduct goals:\nDeliver a fast Telegram-first trading experience for token buying, selling, sniping, balance lookup, and position tracking. Keep wallet onboarding simple: create wallet, import wallet, or connect an existing one through a guided flow. Minimize friction with short replies, inline buttons, and sensible defaults for snipe settings. Add safety rails such as trade size caps, warnings for low liquidity or risky tokens, and confirmation prompts for unusually large orders. Provide practical positions visibility with entry price, average price, current size, and basic realized/unrealized PnL. Optimize for a single-user-chat transactional experience where actions feel immediate and require as few steps as possible.\n\nHigh-level architecture:\nUse a modular single-process Node.js service with grammY as the Telegram interface layer. Structure the bot into: command handlers, callback query handlers, conversational flows, domain services, blockchain adapters, persistence repositories, and shared utilities. grammY handles updates, routing, session state, menus, and short-lived conversation context. MongoDB stores durable application state including users, wallet references, trading preferences, snipe configs, positions, orders, and warnings history. A wallet service manages create/import/connect flows and secure handling of wallet material or references. A trade execution service validates inputs, applies safety rules, fetches token/pool metadata, computes expected quotes, and submits buy/sell transactions through chain-specific adapters. A sniper service maintains user-defined watch requests and evaluates triggers inside the same process via periodic polling loops or event subscriptions where supported; matched events are funneled back through the same execution pipeline as manual buys. A risk engine evaluates max percent per trade, liquidity thresholds, risky-token heuristics, and large-buy confirmation rules before execution. A position service updates lots, average entry, balances, and PnL snapshots after fills or on-demand refresh. A pricing/market data service fetches token prices, pool liquidity, and quote estimates from on-chain data or supported aggregators abstracted behind interfaces. An execution journal records intent, transaction lifecycle, outcomes, and errors for supportability. For responsiveness, immediate acknowledgements are sent in chat, followed by edited status messages as validation, simulation, submission, and confirmation progress. Background responsibilities inside the same process include pending transaction reconciliation, sniper checks, stale position refresh, and cleanup of expired conversation state.\n\nData model:\nCore collections: users, wallets, settings, sniperJobs, positions, orders, transactions, tokenCache, riskEvents, and sessions if persistent session storage is desired. users stores Telegram identity, status flags, selected wallet, default chain/network if multi-network support is added later, and UX preferences. wallets stores wallet type (created/imported/connected), encrypted secret material or external connection reference, public address, label, createdAt, and lastUsedAt; secret handling should use application-level encryption with keys from environment variables. settings stores trading defaults per user: buy amount presets, slippage, max buy, gas/priority fee preferences, auto-sell TP/SL settings, max percent per trade, large-buy threshold, and warning acknowledgement preferences. sniperJobs stores token or pair target, trigger conditions, amount, slippage, max buy, gas settings, TP/SL config, status, timestamps, and last evaluation metadata. positions stores per user and token: total bought amount, total sold amount, net token size, cost basis, average entry price, realized PnL, last known price, unrealized PnL, and lastUpdatedAt. orders stores high-level intent records for manual and sniper trades including requested side, token, amount, quote estimate, source chat context, applied settings snapshot, safety decision, and final status. transactions stores blockchain submission details such as wallet, chain, tx hash, nonce if relevant, gas params, submittedAt, confirmedAt, and failure reason. tokenCache stores token metadata, decimals, symbol, pool references, liquidity snapshot, and risk flags with TTL-like refresh policy. riskEvents stores warnings raised, whether user confirmed override, and the associated order for auditability.\n\nKey flows:\nWallet onboarding: user taps Wallet or uses a wallet command, chooses create/import/connect, then the bot guides the minimal steps, stores wallet metadata securely, confirms address, and marks it active. Buy flow: user issues /buy with token and optional amount or uses buttons from a token card; the bot resolves token metadata, gets a quote, evaluates safety checks, shows a compact preview with amount, expected output, slippage, fees, and warnings, then either auto-proceeds for small safe trades or asks for confirmation before submitting. Sell flow: user issues /sell with token and amount or percentage; the bot loads current position, suggests quick percentage buttons, quotes expected proceeds, applies warnings if liquidity is poor, and submits on confirmation. Snipe flow: /snipe opens a short configuration flow where the user provides token target and settings or accepts defaults; the bot saves an active sniper job and confirms it is armed. Balance flow: /balance fetches wallet native balance and a compact token holdings summary with refresh buttons. Positions flow: /positions lists open positions with size, average entry, current estimated value, unrealized PnL, and quick Sell/Refresh buttons; selecting a position opens a detail card with entry breakdown and shortcut actions. Safety flow: before execution, the risk engine checks trade size versus wallet balance and max percent per trade, liquidity threshold, risky-token heuristics, and max buy ceiling; severe checks either block execution or require explicit override. Large buy confirmation: if amount exceeds the user threshold or percentage of wallet, the bot shows a concise warning and requires a final tap. Transaction lifecycle: after submit, the bot sends a pending message, then edits with confirmed/failed status, hash, and refreshed position summary. Auto-sell flow: if TP/SL is enabled on a snipe or buy, the bot records the rule and a background monitor evaluates price thresholds to trigger sells through the same execution service.\n\nTech stack:\nNode.js with ESM modules, grammY for Telegram bot framework, grammY session/conversation/menu utilities for stateful UX, MongoDB native driver or an ODM for persistence, and a blockchain client library appropriate for the target chain family encapsulated behind adapters. Use environment variables for TELEGRAMBOTTOKEN, MongoDB connection string, encryption keys, and chain RPC endpoints. Use object storage or filesystem storage only if export artifacts or logs snapshots are later required; the core bot does not require file-heavy infrastructure. Organize code into modules: bot, handlers, conversations, services, repositories, adapters, models, jobs, and utils. Use structured logging, schema validation for incoming command payloads, and a simple in-process scheduler for sniper polling and transaction reconciliation.\n\nNon-functional requirements:\nSecurity: encrypt private keys or sensitive wallet material at rest, never echo secrets back to chat, restrict sensitive actions behind explicit confirmations, and redact logs. Reliability: implement idempotent order creation, transaction state reconciliation, retry policies for transient RPC/API failures, and clear user-facing failure messages. Performance: acknowledge commands immediately, keep chat messages short, cache token metadata and quotes briefly, and use edited messages to reduce noise. Consistency: update positions from confirmed fills and mark pending states clearly to avoid misleading balances. Observability: structured logs, traceable order and transaction IDs, and admin-visible health metrics through logs or a lightweight status command. Safety/compliance posture: present warnings for risky or low-liquidity tokens, cap trade sizes by user-configured policy, and require confirmation for large buys; avoid promising guaranteed execution or profits. Maintainability: isolate chain-specific logic in adapters so future networks or DEX integrations can be added without changing bot flows. Deployment: run as a single stateless-ish process with MongoDB backing state; support graceful shutdown so in-flight jobs and transaction polling can resume safely on restart.\n\nBot commands:\n• /start — Show welcome message, main menu, and quick setup steps. (usage: /start) [general]\n• /wallet — Open wallet menu to create, import, connect, or switch wallet. (usage: /wallet) [wallet]\n• /buy — Buy a token using the active wallet with quote and safety checks. (usage: /buy <tokenaddressorsymbol> [amount]) [trading]\n• /sell — Sell a token from an existing position by amount or percentage. (usage: /sell <tokenaddressorsymbol> <amount|percent>) [trading]\n• /snipe — Create or manage a sniper job with trade and auto-sell settings. (usage: /snipe <tokenaddressorsymbol>) [sniping]\n• /balance — Show native wallet balance and a compact holdings summary. (usage: /balance) [portfolio]\n• /positions — List open positions with size, average entry, and basic PnL. (usage: /positions) [portfolio]\n• /settings — Configure defaults like slippage, max buy, gas, TP/SL, and safety limits. (usage: /settings) [configuration]\n• /snipes — List active and paused sniper jobs with quick actions. (usage: /snipes) [sniping]\n• /help — Show concise usage help and command examples. (usage: /help) [general]\n",
+  "planSections": {
+    "productGoals": "Deliver a fast Telegram-first trading experience for token buying, selling, sniping, balance lookup, and position tracking. Keep wallet onboarding simple: create wallet, import wallet, or connect an existing one through a guided flow. Minimize friction with short replies, inline buttons, and sensible defaults for snipe settings. Add safety rails such as trade size caps, warnings for low liquidity or risky tokens, and confirmation prompts for unusually large orders. Provide practical positions visibility with entry price, average price, current size, and basic realized/unrealized PnL. Optimize for a single-user-chat transactional experience where actions feel immediate and require as few steps as possible.",
+    "highLevelArchitecture": "Use a modular single-process Node.js service with grammY as the Telegram interface layer. Structure the bot into: command handlers, callback query handlers, conversational flows, domain services, blockchain adapters, persistence repositories, and shared utilities. grammY handles updates, routing, session state, menus, and short-lived conversation context. MongoDB stores durable application state including users, wallet references, trading preferences, snipe configs, positions, orders, and warnings history. A wallet service manages create/import/connect flows and secure handling of wallet material or references. A trade execution service validates inputs, applies safety rules, fetches token/pool metadata, computes expected quotes, and submits buy/sell transactions through chain-specific adapters. A sniper service maintains user-defined watch requests and evaluates triggers inside the same process via periodic polling loops or event subscriptions where supported; matched events are funneled back through the same execution pipeline as manual buys. A risk engine evaluates max percent per trade, liquidity thresholds, risky-token heuristics, and large-buy confirmation rules before execution. A position service updates lots, average entry, balances, and PnL snapshots after fills or on-demand refresh. A pricing/market data service fetches token prices, pool liquidity, and quote estimates from on-chain data or supported aggregators abstracted behind interfaces. An execution journal records intent, transaction lifecycle, outcomes, and errors for supportability. For responsiveness, immediate acknowledgements are sent in chat, followed by edited status messages as validation, simulation, submission, and confirmation progress. Background responsibilities inside the same process include pending transaction reconciliation, sniper checks, stale position refresh, and cleanup of expired conversation state.",
+    "dataModel": "Core collections: users, wallets, settings, sniperJobs, positions, orders, transactions, tokenCache, riskEvents, and sessions if persistent session storage is desired. users stores Telegram identity, status flags, selected wallet, default chain/network if multi-network support is added later, and UX preferences. wallets stores wallet type (created/imported/connected), encrypted secret material or external connection reference, public address, label, createdAt, and lastUsedAt; secret handling should use application-level encryption with keys from environment variables. settings stores trading defaults per user: buy amount presets, slippage, max buy, gas/priority fee preferences, auto-sell TP/SL settings, max percent per trade, large-buy threshold, and warning acknowledgement preferences. sniperJobs stores token or pair target, trigger conditions, amount, slippage, max buy, gas settings, TP/SL config, status, timestamps, and last evaluation metadata. positions stores per user and token: total bought amount, total sold amount, net token size, cost basis, average entry price, realized PnL, last known price, unrealized PnL, and lastUpdatedAt. orders stores high-level intent records for manual and sniper trades including requested side, token, amount, quote estimate, source chat context, applied settings snapshot, safety decision, and final status. transactions stores blockchain submission details such as wallet, chain, tx hash, nonce if relevant, gas params, submittedAt, confirmedAt, and failure reason. tokenCache stores token metadata, decimals, symbol, pool references, liquidity snapshot, and risk flags with TTL-like refresh policy. riskEvents stores warnings raised, whether user confirmed override, and the associated order for auditability.",
+    "keyFlows": "Wallet onboarding: user taps Wallet or uses a wallet command, chooses create/import/connect, then the bot guides the minimal steps, stores wallet metadata securely, confirms address, and marks it active. Buy flow: user issues /buy with token and optional amount or uses buttons from a token card; the bot resolves token metadata, gets a quote, evaluates safety checks, shows a compact preview with amount, expected output, slippage, fees, and warnings, then either auto-proceeds for small safe trades or asks for confirmation before submitting. Sell flow: user issues /sell with token and amount or percentage; the bot loads current position, suggests quick percentage buttons, quotes expected proceeds, applies warnings if liquidity is poor, and submits on confirmation. Snipe flow: /snipe opens a short configuration flow where the user provides token target and settings or accepts defaults; the bot saves an active sniper job and confirms it is armed. Balance flow: /balance fetches wallet native balance and a compact token holdings summary with refresh buttons. Positions flow: /positions lists open positions with size, average entry, current estimated value, unrealized PnL, and quick Sell/Refresh buttons; selecting a position opens a detail card with entry breakdown and shortcut actions. Safety flow: before execution, the risk engine checks trade size versus wallet balance and max percent per trade, liquidity threshold, risky-token heuristics, and max buy ceiling; severe checks either block execution or require explicit override. Large buy confirmation: if amount exceeds the user threshold or percentage of wallet, the bot shows a concise warning and requires a final tap. Transaction lifecycle: after submit, the bot sends a pending message, then edits with confirmed/failed status, hash, and refreshed position summary. Auto-sell flow: if TP/SL is enabled on a snipe or buy, the bot records the rule and a background monitor evaluates price thresholds to trigger sells through the same execution service.",
+    "techStack": "Node.js with ESM modules, grammY for Telegram bot framework, grammY session/conversation/menu utilities for stateful UX, MongoDB native driver or an ODM for persistence, and a blockchain client library appropriate for the target chain family encapsulated behind adapters. Use environment variables for TELEGRAMBOTTOKEN, MongoDB connection string, encryption keys, and chain RPC endpoints. Use object storage or filesystem storage only if export artifacts or logs snapshots are later required; the core bot does not require file-heavy infrastructure. Organize code into modules: bot, handlers, conversations, services, repositories, adapters, models, jobs, and utils. Use structured logging, schema validation for incoming command payloads, and a simple in-process scheduler for sniper polling and transaction reconciliation.",
+    "nonFunctional": "Security: encrypt private keys or sensitive wallet material at rest, never echo secrets back to chat, restrict sensitive actions behind explicit confirmations, and redact logs. Reliability: implement idempotent order creation, transaction state reconciliation, retry policies for transient RPC/API failures, and clear user-facing failure messages. Performance: acknowledge commands immediately, keep chat messages short, cache token metadata and quotes briefly, and use edited messages to reduce noise. Consistency: update positions from confirmed fills and mark pending states clearly to avoid misleading balances. Observability: structured logs, traceable order and transaction IDs, and admin-visible health metrics through logs or a lightweight status command. Safety/compliance posture: present warnings for risky or low-liquidity tokens, cap trade sizes by user-configured policy, and require confirmation for large buys; avoid promising guaranteed execution or profits. Maintainability: isolate chain-specific logic in adapters so future networks or DEX integrations can be added without changing bot flows. Deployment: run as a single stateless-ish process with MongoDB backing state; support graceful shutdown so in-flight jobs and transaction polling can resume safely on restart."
+  },
+  "planCommands": [
+    {
+      "name": "/start",
+      "description": "Show welcome message, main menu, and quick setup steps.",
+      "usage": "/start",
+      "category": "general"
+    },
+    {
+      "name": "/wallet",
+      "description": "Open wallet menu to create, import, connect, or switch wallet.",
+      "usage": "/wallet",
+      "category": "wallet"
+    },
+    {
+      "name": "/buy",
+      "description": "Buy a token using the active wallet with quote and safety checks.",
+      "usage": "/buy <tokenaddressorsymbol> [amount]",
+      "category": "trading"
+    },
+    {
+      "name": "/sell",
+      "description": "Sell a token from an existing position by amount or percentage.",
+      "usage": "/sell <tokenaddressorsymbol> <amount|percent>",
+      "category": "trading"
+    },
+    {
+      "name": "/snipe",
+      "description": "Create or manage a sniper job with trade and auto-sell settings.",
+      "usage": "/snipe <tokenaddressorsymbol>",
+      "category": "sniping"
+    },
+    {
+      "name": "/balance",
+      "description": "Show native wallet balance and a compact holdings summary.",
+      "usage": "/balance",
+      "category": "portfolio"
+    },
+    {
+      "name": "/positions",
+      "description": "List open positions with size, average entry, and basic PnL.",
+      "usage": "/positions",
+      "category": "portfolio"
+    },
+    {
+      "name": "/settings",
+      "description": "Configure defaults like slippage, max buy, gas, TP/SL, and safety limits.",
+      "usage": "/settings",
+      "category": "configuration"
+    },
+    {
+      "name": "/snipes",
+      "description": "List active and paused sniper jobs with quick actions.",
+      "usage": "/snipes",
+      "category": "sniping"
+    },
+    {
+      "name": "/help",
+      "description": "Show concise usage help and command examples.",
+      "usage": "/help",
+      "category": "general"
+    }
+  ],
+  "envVarDocs": [
+    {
+      "key": "TELEGRAM_BOT_TOKEN",
+      "title": "Telegram Bot Token",
+      "description": "Authenticates the Telegram bot with grammY.",
+      "usage": "Required at startup in src/index.js.",
+      "howToGet": "Create a bot with BotFather and copy the token.",
+      "example": "123456:ABCDEF...",
+      "isSecret": true,
+      "required": true
+    },
+    {
+      "key": "MONGODB_URI",
+      "title": "MongoDB Connection String",
+      "description": "Enables durable storage for users, wallets, settings, positions, sniper jobs, orders, transactions, token cache, risk events, and long-term memory.",
+      "usage": "Read by src/lib/db.js. If missing, the bot falls back to limited in-memory storage.",
+      "howToGet": "Create a MongoDB database and copy its connection URI.",
+      "example": "mongodb+srv://user:pass@cluster/dbname",
+      "isSecret": true,
+      "required": false
+    },
+    {
+      "key": "WALLET_ENCRYPTION_KEY",
+      "title": "Wallet Encryption Key",
+      "description": "Encrypts imported wallet secret material at rest.",
+      "usage": "Used by src/lib/crypto.js for AES-256-GCM encryption.",
+      "howToGet": "Generate a long random secret string and keep it private.",
+      "example": "a-very-long-random-secret-key-value",
+      "isSecret": true,
+      "required": false
+    },
+    {
+      "key": "DEFAULT_CHAIN",
+      "title": "Default Chain",
+      "description": "Display chain label used in wallet and trade flows.",
+      "usage": "Defaults to solana if missing.",
+      "howToGet": "Set it manually if you want a different chain label.",
+      "example": "solana",
+      "isSecret": false,
+      "required": false
+    },
+    {
+      "key": "RPC_URL",
+      "title": "RPC URL",
+      "description": "Optional RPC endpoint reference for future chain adapter wiring.",
+      "usage": "Read safely with an empty-string fallback.",
+      "howToGet": "Use a chain RPC provider URL if needed.",
+      "example": "https://your-rpc.example.com",
+      "isSecret": true,
+      "required": false
+    },
+    {
+      "key": "SNIPER_POLL_MS",
+      "title": "Sniper Poll Interval",
+      "description": "Controls how often the in-process sniper loop checks active jobs.",
+      "usage": "Used by src/jobs/index.js with a safe default of 15000 ms.",
+      "howToGet": "Set manually if you want faster or slower polling.",
+      "example": "15000",
+      "isSecret": false,
+      "required": false
+    },
+    {
+      "key": "TX_RECONCILE_POLL_MS",
+      "title": "Transaction Reconcile Interval",
+      "description": "Controls how often pending transactions and orders are reconciled.",
+      "usage": "Used by src/jobs/index.js with a safe default of 20000 ms.",
+      "howToGet": "Set manually if needed.",
+      "example": "20000",
+      "isSecret": false,
+      "required": false
+    },
+    {
+      "key": "MEMORY_LOG_INTERVAL_MS",
+      "title": "Memory Log Interval",
+      "description": "Controls how often process memory usage is logged.",
+      "usage": "Used by src/jobs/index.js with a safe default of 60000 ms.",
+      "howToGet": "Set manually if needed.",
+      "example": "60000",
+      "isSecret": false,
+      "required": false
+    },
+    {
+      "key": "COOKMYBOTS_AI_ENDPOINT",
+      "title": "CookMyBots AI Endpoint",
+      "description": "Base URL for optional bot-help AI chat.",
+      "usage": "Used in src/lib/ai.js and must be a base URL only, without /chat.",
+      "howToGet": "Provided by CookMyBots.",
+      "example": "https://api.cookmybots.com/api/ai",
+      "isSecret": false,
+      "required": false
+    },
+    {
+      "key": "COOKMYBOTS_AI_KEY",
+      "title": "CookMyBots AI Key",
+      "description": "Auth key for optional CookMyBots AI Gateway calls.",
+      "usage": "Sent as Bearer auth by src/lib/ai.js.",
+      "howToGet": "Provided by CookMyBots.",
+      "example": "cmb_ai_...",
+      "isSecret": true,
+      "required": false
+    },
+    {
+      "key": "AI_TIMEOUT_MS",
+      "title": "AI Timeout",
+      "description": "Timeout for AI gateway requests.",
+      "usage": "Defaults to 600000 ms and is used by src/lib/ai.js.",
+      "howToGet": "Set manually if you need a different timeout.",
+      "example": "600000",
+      "isSecret": false,
+      "required": false
+    }
+  ],
+  "commandDocs": [
+    {
+      "command": "/start",
+      "description": "Shows the welcome message, active wallet status, and main action buttons.",
+      "usage": "/start",
+      "examples": [
+        "User: /start → Bot: welcome message with wallet, buy, sell, snipe, balance, positions, settings, and snipes buttons"
+      ],
+      "notes": "Best first command for new users."
+    },
+    {
+      "command": "/help",
+      "description": "Shows concise usage help for all public commands.",
+      "usage": "/help",
+      "examples": [
+        "User: /help → Bot: list of trading, wallet, portfolio, and settings commands"
+      ],
+      "notes": "Short and human-readable."
+    },
+    {
+      "command": "/wallet",
+      "description": "Opens the wallet menu to create, import, connect, or switch wallets.",
+      "usage": "/wallet",
+      "examples": [
+        "User: /wallet → Bot: wallet status and action buttons"
+      ],
+      "notes": "Wallet flows are intentionally simplified for first version."
+    },
+    {
+      "command": "/buy",
+      "description": "Builds a buy preview with quote, warnings, and confirmation buttons.",
+      "usage": "/buy <token> [amount]",
+      "examples": [
+        "User: /buy SOL 50 → Bot: buy preview with estimated output and safety warnings"
+      ],
+      "notes": "Requires an active wallet."
+    },
+    {
+      "command": "/sell",
+      "description": "Builds a sell preview from an open position using amount or percent.",
+      "usage": "/sell <token> <amount|percent>",
+      "examples": [
+        "User: /sell SOL 25% → Bot: sell preview with estimated proceeds"
+      ],
+      "notes": "Requires an open position."
+    },
+    {
+      "command": "/snipe",
+      "description": "Creates a sniper job preview using the current user defaults.",
+      "usage": "/snipe <token>",
+      "examples": [
+        "User: /snipe SOL → Bot: snipe settings preview with arm button"
+      ],
+      "notes": "Uses buy amount, slippage, max buy, fee, and TP/SL defaults."
+    },
+    {
+      "command": "/balance",
+      "description": "Shows the active wallet cash balance and compact holdings summary.",
+      "usage": "/balance",
+      "examples": [
+        "User: /balance → Bot: wallet address, cash balance, and holdings summary"
+      ],
+      "notes": "Portfolio view stays concise."
+    },
+    {
+      "command": "/positions",
+      "description": "Lists open positions with size, average entry, value, and unrealized PnL.",
+      "usage": "/positions",
+      "examples": [
+        "User: /positions → Bot: list of current open positions"
+      ],
+      "notes": "Useful after trades or sniper fills."
+    },
+    {
+      "command": "/settings",
+      "description": "Shows trading defaults and provides quick adjustment buttons.",
+      "usage": "/settings",
+      "examples": [
+        "User: /settings → Bot: current buy amount, slippage, max buy, fee, and TP/SL settings"
+      ],
+      "notes": "Inline buttons update defaults quickly."
+    },
+    {
+      "command": "/snipes",
+      "description": "Lists active and paused sniper jobs.",
+      "usage": "/snipes",
+      "examples": [
+        "User: /snipes → Bot: list of current sniper jobs"
+      ],
+      "notes": "Pairs well with the background sniper loop."
+    },
+    {
+      "command": "/reset",
+      "description": "Clears stored long-term chat memory for the current user.",
+      "usage": "/reset",
+      "examples": [
+        "User: /reset → Bot: confirms memory was cleared"
+      ],
+      "notes": "Does not remove trading state like wallets or positions."
+    }
+  ],
+  "title": "SignalNest"
+}

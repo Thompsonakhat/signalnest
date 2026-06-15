@@ -1,0 +1,20 @@
+export const cfg = {
+  TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN || "",
+  MONGODB_URI: process.env.MONGODB_URI || "",
+  WALLET_ENCRYPTION_KEY: process.env.WALLET_ENCRYPTION_KEY || "",
+  DEFAULT_CHAIN: process.env.DEFAULT_CHAIN || "solana",
+  RPC_URL: process.env.RPC_URL || "",
+  SNIPER_POLL_MS: Number(process.env.SNIPER_POLL_MS || 15000),
+  TX_RECONCILE_POLL_MS: Number(process.env.TX_RECONCILE_POLL_MS || 20000),
+  MEMORY_LOG_INTERVAL_MS: Number(process.env.MEMORY_LOG_INTERVAL_MS || 60000),
+  CONCURRENCY: Number(process.env.CONCURRENCY || 20),
+  AI_TIMEOUT_MS: Number(process.env.AI_TIMEOUT_MS || 600000),
+  AI_MAX_RETRIES: Number(process.env.AI_MAX_RETRIES || 2),
+  COOKMYBOTS_AI_ENDPOINT: process.env.COOKMYBOTS_AI_ENDPOINT || "",
+  COOKMYBOTS_AI_KEY: process.env.COOKMYBOTS_AI_KEY || "",
+  AI_DEBUG: String(process.env.AI_DEBUG || "0") === "1",
+  AI_MODEL: process.env.AI_MODEL || "",
+  NATURAL_CHAT_MODE: String(process.env.NATURAL_CHAT_MODE || "1") === "1",
+  NATURAL_CHAT_GROUP_REQUIRE_MENTION: String(process.env.NATURAL_CHAT_GROUP_REQUIRE_MENTION || "1") === "1",
+  WEB3_CHAT_MODE: String(process.env.WEB3_CHAT_MODE || "off")
+};
